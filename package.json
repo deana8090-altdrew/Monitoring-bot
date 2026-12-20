@@ -1,6 +1,6 @@
 {
   "name": "aternos-discord-monitor",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Discord bot for monitoring an Aternos Minecraft server",
   "main": "index.js",
   "scripts": {

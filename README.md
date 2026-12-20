@@ -1,35 +1,27 @@
-# Aternos Discord Monitor v2.5.0
-
-A Discord bot that monitors an Aternos Minecraft Java server.
+# Aternos Discord Monitor v2.6.0
 
 ## Commands
-- `/status` - Server status, player count, version, and MOTD.
-- `/start` - If offline, provides a link to the Aternos panel for manual startup. It does not start Aternos automatically.
-- `/ip` - Server address and port.
-- `/players` - Current player count.
-- `/uptime` - Time the bot has observed the server online. Tracking resets if the bot restarts or loses connection.
-- `/version` - Minecraft server version.
-- `/playerinfo username:<name>` - Checks the server's exposed online-player sample.
-- `/help` - Command list.
+`/status`, `/start`, `/ip`, `/players`, `/uptime`, `/version`, `/playerinfo`, `/ping`, `/motd`, `/serverinfo`, `/history`, `/help`.
 
-## Automatic notifications
-- Server online/offline state changes.
-- Player-count changes, with join/leave names when the server exposes a player sample.
+## v2.6 additions
+- `/ping`: Discord WebSocket latency.
+- `/motd`: server message of the day.
+- `/serverinfo`: full server information embed.
+- `/history`: recent status and player-count changes since the bot started.
+- Auto-updating dashboard message with status, players, version, uptime, IP, and last check.
+- Dashboard edits one existing bot message rather than posting a new one each poll.
 
-## Railway setup
-1. Upload/replace `index.js`, `package.json`, `.gitignore`, and `README.md` in your GitHub repository.
-2. Commit the changes. Railway should redeploy automatically.
-3. Keep your existing Railway variables:
-   - `DISCORD_TOKEN`
-   - `DISCORD_CHANNEL_ID`
-   - `MC_HOST`
-   - `MC_PORT`
-   - `POLL_SECONDS`
-4. Optional: set `DISCORD_GUILD_ID` to your Discord server ID for faster slash-command registration. If omitted, commands register globally and can take time to appear.
-5. Optional: set `ATERNOS_PANEL_URL` if you use a different Aternos panel link.
+## Railway deployment
+1. Download and extract this ZIP.
+2. Replace the project files in your GitHub repository with these files.
+3. Commit the changes and wait for Railway to redeploy.
+4. Keep existing variables: `DISCORD_TOKEN`, `DISCORD_CHANNEL_ID`, `MC_HOST`, `MC_PORT`, and `POLL_SECONDS`.
+5. Optional: set `DASHBOARD_CHANNEL_ID` to a separate text channel for the dashboard.
+6. Optional: set `DISCORD_GUILD_ID` to your Discord server ID for faster slash-command updates. Without it, global command registration can take time.
 
-## Notes and limitations
-- Player-count notifications are based on the polling interval, so a player who joins and leaves between checks may not be detected.
-- `/playerinfo` and join/leave names depend on the server exposing its player sample. Some servers do not expose this list, even when the player count is available.
-- Uptime is measured by this bot's observation, not by Aternos' internal server start time.
-- The bot cannot start an Aternos server automatically. `/start` only links to the Aternos panel.
+## Limitations
+- Dashboard and history reflect the bot's periodic checks.
+- Uptime and history reset when the bot restarts.
+- Player names and `/playerinfo` depend on the server exposing its player sample.
+- Players who join and leave between polls may be missed.
+- `/start` only links to Aternos for manual startup; it does not start the server automatically.
