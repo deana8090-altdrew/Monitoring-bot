@@ -1,13 +1,13 @@
-# Aternos Discord Monitor v1.1
+# Aternos Discord Monitor v2.0
 
-Monitors an Aternos Java server, posts status changes, and supports `/status`.
-It does not start the server or bypass Aternos inactivity rules.
+Commands:
+- `/status` — status, player count, version and MOTD.
+- `/start` — if offline, gives a button to open Aternos and start manually.
+- `/ip` — shows address and port.
+- `/players` — shows current player count.
+- `/help` — lists commands.
 
-Deploy as a Railway worker/service and set:
-- `DISCORD_TOKEN`
-- `DISCORD_CHANNEL_ID`
-- `MC_HOST=andrewsmug.aternos.me`
-- `MC_PORT=23990`
-- `POLL_SECONDS=120`
+This bot monitors only. It does not automate Aternos startup or bypass inactivity rules. Dawn Launcher can be configured separately through Aternos' supported setup.
 
-Aternos can answer a status ping while the actual game server is stopped. This version checks the returned version and MOTD for Aternos' offline text before reporting Online.
+Railway variables: `DISCORD_TOKEN`, `DISCORD_CHANNEL_ID`, `MC_HOST=andrewsmug.aternos.me`, `MC_PORT=23990`, `POLL_SECONDS=120`, and optional `ATERNOS_PANEL_URL=https://aternos.org/server/`.
+Deploy as a Railway service/worker from GitHub. Never commit your bot token.
