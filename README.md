@@ -1,9 +1,10 @@
-# Aternos Discord Monitor v2.6.0
+# Aternos Discord Monitor v2.6.1
 
 ## Commands
 `/status`, `/start`, `/ip`, `/players`, `/uptime`, `/version`, `/playerinfo`, `/ping`, `/motd`, `/serverinfo`, `/history`, `/help`.
 
-## v2.6 additions
+## v2.6.0 features (retained in v2.6.1)
+
 - `/ping`: Discord WebSocket latency.
 - `/motd`: server message of the day.
 - `/serverinfo`: full server information embed.
@@ -25,3 +26,7 @@
 - Player names and `/playerinfo` depend on the server exposing its player sample.
 - Players who join and leave between polls may be missed.
 - `/start` only links to Aternos for manual startup; it does not start the server automatically.
+
+## v2.6.1 hotfix
+- Updated the default Minecraft server address to `HoRiZoNSMP12.aternos.me`.
+- No command, dashboard, or notification behavior changes.

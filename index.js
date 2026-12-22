@@ -108,7 +108,7 @@ function dashboardEmbed() {
       .setDescription("The server is offline or currently unreachable.")
       .addFields({ name: "Address", value: `${MC_HOST}:${MC_PORT}`, inline: true },
         { name: "Last successful check", value: lastSuccessfulCheck ? `<t:${Math.floor(lastSuccessfulCheck.getTime()/1000)}:R>` : "None", inline: true })
-      .setFooter({ text: "Aternos Monitor v2.6.0" }).setTimestamp();
+      .setFooter({ text: "Aternos Monitor v2.6.1" }).setTimestamp();
   }
   return new EmbedBuilder().setColor(0x2ecc71).setTitle("🟢 Minecraft Server Dashboard")
     .setDescription(motd(lastStatus).slice(0, 1000))
@@ -119,7 +119,7 @@ function dashboardEmbed() {
       { name: "Uptime", value: onlineSince ? duration(Date.now() - onlineSince) : "Collecting...", inline: true },
       { name: "Server IP", value: `\`${MC_HOST}:${MC_PORT}\``, inline: true },
       { name: "Last checked", value: lastSuccessfulCheck ? `<t:${Math.floor(lastSuccessfulCheck.getTime()/1000)}:R>` : "Unknown", inline: true }
-    ).setFooter({ text: "Aternos Monitor v2.6.0 • Auto-updating dashboard" }).setTimestamp();
+    ).setFooter({ text: "Aternos Monitor v2.6.1 • Auto-updating dashboard" }).setTimestamp();
 }
 async function updateDashboard() {
   const ch = await textChannel(DASHBOARD_CHANNEL_ID);
@@ -132,7 +132,7 @@ async function updateDashboard() {
     if (dashboardMessage) return await dashboardMessage.edit(payload);
     const recent = await ch.messages.fetch({ limit: 30 }).catch(() => null);
     if (recent) dashboardMessage = recent.find(m =>
-      m.author.id === client.user.id && m.embeds[0]?.footer?.text?.includes("Aternos Monitor v2.6.0")
+      m.author.id === client.user.id && m.embeds[0]?.footer?.text?.includes("Aternos Monitor v2.6.1")
     ) || null;
     if (dashboardMessage) await dashboardMessage.edit(payload);
     else dashboardMessage = await ch.send(payload);
